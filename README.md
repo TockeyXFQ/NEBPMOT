@@ -69,10 +69,15 @@ After processing the voxel are stored under `./CenterPoint/work_dir` and filenam
 
 ## Create Config File
 
+Create the config file that stores BP and network parameters.
 ```
-python3 configs/config_nms.py --config_path configs/centerPoint_config.json
+python configs/config_nms.py --config_path configs/centerPoint_config.json
 ```
 
+The statistics of the dataset can be computed using
+```
+python read_dataset_stats.py
+```
 
 ## Train
 
