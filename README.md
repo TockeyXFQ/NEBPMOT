@@ -6,7 +6,7 @@ Sept. 2023. [[IEEE](https://ieeexplore.ieee.org/document/10258113)]
 
 
 # Requirements
-The code has been tested on ubuntu 22.04, python 3.8, pytorch 2.0.1, and cuda 11.8.
+The code has been tested on ubuntu 22.04, python 3.8, pytorch 2.0.1, and cuda 11.8. This project is based on the opensource codebase [CenterPoint](https://github.com/tianweiy/CenterPoint).
 
 ## Install Dependent Packages
 
