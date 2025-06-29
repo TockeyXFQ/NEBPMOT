@@ -55,6 +55,11 @@ python tools/create_data.py nuscenes_data_prep \
     --root_path=<path_to_nuscenes_dataset> \
     --version="v1.0-trainval" \
     --nsweeps=10
+```
+which generates "infos_train_10sweeps_withvelo_filter_True.pkl", "infos_val_10sweeps_withvelo_filter_True.pkl", "dbinfos_train_10sweeps_withvelo_filter_True.pkl", and "gt_database_10sweeps_withvelo" under the nuscenes dataset path.
+
+- Change "db_info_path", "train_anno", "val_anno" in the config file (e.g. "./configs/nusc/voxelnet/nusc_centerpoint_voxelnet_extract.py") to the path of the generated files.
+```
 python tools/create_voxels.py ./configs/nusc/voxelnet/nusc_centerpoint_voxelnet_extract.py \
     --voxel_dir ./work_dir/voxels \
     --output_path ./work_dir/output_mini.pt \
