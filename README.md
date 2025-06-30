@@ -113,3 +113,20 @@ python validate.py --split val --config_path configs/centerPoint_config.json \
 ```
 
 Pre-trained NEBPMOT model can be found [here](https://drive.google.com/file/d/1ar3EYkMSSZPMfu4naLAjwXG9GONqYPea/view?usp=drive_link). Pre-trained CenterPoint model can be found in the [CenterPoint repo](https://github.com/tianweiy/CenterPoint) or [here](https://drive.google.com/file/d/1Bx_BQf3DNWo5mBSgu34S7CvBaRdZt4de/view?usp=drive_link).
+
+# BibTeX Citation
+
+If you use NEBPMOT in a scientific publication, we would appreciate using the following citations:
+```
+@article{LiaMey:J23,
+  author={Liang, Mingchao and Meyer, Florian},
+  journal={IEEE Transactions on Signal Processing}, 
+  title={Neural enhanced belief propagation for multiobject tracking}, 
+  year={2023},
+  volume={72},
+  number={},
+  pages={15-30},
+  month=sep,
+  doi={10.1109/TSP.2023.3314275}
+}
+```
