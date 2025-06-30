@@ -1,3 +1,10 @@
+# ------------------------------------------------------------------------
+# Neural Enhanced Belief Propagation for Multiobject Tracking
+# Copyright (c) 2025 MIngchao Liang. All Rights Reserved.
+# Licensed under the MIT License [see LICENSE for details]
+# ------------------------------------------------------------------------
+
+
 import torch
 
 def get_local_pos(global_pos, ego_poses, cs_poses, rotate_only = False):
