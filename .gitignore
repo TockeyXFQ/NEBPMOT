@@ -4,3 +4,4 @@ __pycache__
 utils/__pycache__
 models
 results
+CenterPoint/work_dir/*

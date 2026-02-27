@@ -108,7 +108,7 @@ if __name__ == '__main__':
 
     if estimation_dir_ is not None:
         if not os.path.exists(estimation_dir_):
-            os.mkdir(estimation_dir_)
+            os.makedirs(estimation_dir_, exist_ok=True)
 
     use_cuda = torch.cuda.is_available()
     if use_cuda:

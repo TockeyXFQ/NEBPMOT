@@ -55,8 +55,15 @@ def load_state_dict(module, state_dict, strict=False, logger=None):
             # backwards compatibility for serialized parameters
             param = param.data
         if param.size() != own_state[name].size():
-            shape_mismatch_pairs.append([name, own_state[name].size(), param.size()])
-            continue
+            if param.dim() == 5 and own_state[name].dim() == 5:
+                expected = own_state[name].size()
+                if (param.size()[0:3] == expected[1:4] and
+                    param.size()[3] == expected[4] and
+                    param.size()[4] == expected[0]):
+                    param = param.permute(4, 0, 1, 2, 3).contiguous()
+            if param.size() != own_state[name].size():
+                shape_mismatch_pairs.append([name, own_state[name].size(), param.size()])
+                continue
         own_state[name].copy_(param)
 
     all_missing_keys = set(own_state.keys()) - set(state_dict.keys())

@@ -9,7 +9,19 @@ import os
 import sys
 sys.path.append(os.path.dirname(__file__))
 
-from lapsolver import solve_dense
+import numpy as np
+from scipy.optimize import linear_sum_assignment
+
+def solve_dense(cost_matrix):
+    """Drop-in replacement for lapsolver.solve_dense that handles NaN entries."""
+    finite_mask = np.isfinite(cost_matrix)
+    if not finite_mask.any():
+        return np.array([], dtype=int), np.array([], dtype=int)
+    big = np.nanmax(np.abs(cost_matrix[finite_mask])) * 1e6 + 1e9
+    clean = np.where(finite_mask, cost_matrix, big)
+    row_inds, col_inds = linear_sum_assignment(clean)
+    valid = finite_mask[row_inds, col_inds]
+    return row_inds[valid], col_inds[valid]
 
 import torch
 import torch.nn as nn
